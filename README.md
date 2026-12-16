@@ -1,24 +1,32 @@
 # AdCraftingVerse
 
-Responsive digital marketing agency website.
+This repository contains two implementation tracks:
 
-## Stack
-- React + Vite
-- Supabase Auth and existing Supabase project
-- Netlify hosting
+- Existing React + Supabase + Netlify application (default branch).
+- WordPress custom theme and backend plugin (branch: `wordpress-threejs-build`).
 
-## Setup
-1. Install dependencies with `npm install`.
-2. Copy `.env.example` to `.env`.
-3. Add the Supabase publishable key.
-4. Start locally with `npm run dev`.
+## WordPress implementation
 
-## Environment variables
-- `VITE_SUPABASE_URL`
-- `VITE_SUPABASE_PUBLISHABLE_KEY`
-- `VITE_TURNSTILE_SITE_KEY` (needed before public inquiry submissions can be enabled)
+The WordPress branch adds:
 
-Never expose a Supabase service-role key in browser code. The inquiry form must not report success until the existing Edge Function confirms receipt and Turnstile is configured.
+- `wordpress/adcraftingverse-theme/`: custom dark premium theme, responsive navigation, 15-service agency homepage and Three.js hero visual.
+- `wordpress/adcraftingverse-core/`: private inquiry records, client registration/login and client portal records for projects, quotations and payment status.
 
-## Build
-`npm run build`
+### Install
+1. Install and activate the **AdCraftingVerse Core** plugin.
+2. Upload and activate the **AdCraftingVerse 3D** theme.
+3. The plugin creates a Client Portal page containing the `[acv_client_portal]` shortcode.
+4. In WordPress admin, add project, quotation and payment records and assign each record's Author to the matching client account.
+5. Add the agency's verified contact details and review the Privacy Policy before launch.
+
+### Important
+- Inquiries are stored as private WordPress records and are not publicly queryable.
+- WordPress email delivery depends on the site's mail configuration; test it before relying on notifications.
+- No payment gateway is connected. Payment records only display information entered by an administrator.
+- Client registration is open through the Client Portal; use strong passwords and add email verification / anti-spam protection before a high-traffic launch.
+- Three.js is loaded from a public CDN; the hero animation respects reduced-motion preferences and scales down particle count on smaller screens.
+- Do not claim the site is live until the theme and plugin are installed on an accessible WordPress site and tested.
+
+## Existing React application
+
+The root project remains the original React/Vite application with Supabase integration. Its setup is documented in the original project configuration and environment example.
