@@ -1,4 +1,3 @@
-<main id="main-content">
 </main>
 <footer class="acv-site-footer">
  <div class="acv-container">
