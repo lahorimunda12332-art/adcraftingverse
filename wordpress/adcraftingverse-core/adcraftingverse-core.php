@@ -114,7 +114,7 @@ function acv_handle_inquiry() {
         'post_title' => $title, 'post_content' => $brief,
     ), true);
     if (is_wp_error($post_id)) acv_redirect_with_notice('error');
-    $meta = array('email'=>$email,'phone'=>$phone,'country'=>$country,'company_name'=>$company,'website'=>$website,'service'=>$service,'platforms'=>implode(', ', $platforms),'target_country'=>$target,'contact_preference'=>$contact);
+    $meta = array('email'=>$email,'phone'=>$phone,'country'=>$country,'company_name'=>$company,'website'=>$website,'service'=>$service,'platforms'=>implode(', ', $platforms),'target_country'=>$target,'contact_preference'=>$contact,'creative_required'=>sanitize_text_field(wp_unslash($_POST['creative_required'] ?? 'no')),'creative_brief'=>sanitize_textarea_field(wp_unslash($_POST['creative_brief'] ?? '')));
     foreach ($meta as $key => $value) update_post_meta($post_id, '_acv_'.$key, $value);
     $admin_email = get_option('admin_email');
     wp_mail($admin_email, 'New AdCraftingVerse inquiry', "Name: {$name}\nEmail: {$email}\nPhone: {$phone}\nService: {$service}\nCountry: {$country}\n\n{$brief}");
@@ -212,7 +212,7 @@ add_action('add_meta_boxes','acv_add_meta_boxes');
 function acv_render_meta_box($post) {
     wp_nonce_field('acv_save_meta','acv_meta_nonce');
     $fields = array(
-        'acv_inquiry'=>array('email'=>'Email','phone'=>'Phone','country'=>'Country','company_name'=>'Company','website'=>'Website','service'=>'Service','platforms'=>'Platforms','target_country'=>'Target country','contact_preference'=>'Contact preference'),
+        'acv_inquiry'=>array('email'=>'Email','phone'=>'Phone','country'=>'Country','company_name'=>'Company','website'=>'Website','service'=>'Service','platforms'=>'Platforms','target_country'=>'Target country','contact_preference'=>'Contact preference','creative_required'=>'Creative assets required','creative_brief'=>'Creative brief'),
         'acv_project'=>array('status'=>'Status','start_date'=>'Start date','due_date'=>'Target completion'),
         'acv_quote'=>array('amount'=>'Amount','currency'=>'Currency','status'=>'Status','valid_until'=>'Valid until'),
         'acv_payment'=>array('amount'=>'Amount','currency'=>'Currency','status'=>'Status','payment_link'=>'Payment link','paid_at'=>'Paid date'),
