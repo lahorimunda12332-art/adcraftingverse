@@ -13,24 +13,24 @@
  <div class="acv-service-grid">
  <?php
  $services = array(
- array('01','Meta Ads','Campaign strategy, audience testing and optimization across Facebook and Instagram.'),
- array('02','Google Ads','Search, display and video campaigns built around relevant intent.'),
- array('03','TikTok Ads','Creative-led campaigns that connect brands with engaged audiences.'),
- array('04','LinkedIn Ads','B2B targeting and campaign management for professional audiences.'),
- array('05','YouTube Ads','Video advertising strategy, audience reach and campaign measurement.'),
- array('06','Social Media Management','Consistent publishing, community planning and platform management.'),
- array('07','SEO','Technical foundations, on-page improvements and search visibility.'),
- array('08','Content Marketing','Useful content that communicates expertise and supports discovery.'),
- array('09','Ad Creatives','Campaign visuals and messaging concepts designed for testing.'),
- array('10','Email Marketing','Lifecycle campaigns, newsletters and customer communication.'),
- array('11','E-commerce Marketing','Acquisition and retention strategy for online stores.'),
- array('12','Analytics & Tracking','Measurement plans, conversion tracking and reporting foundations.'),
- array('13','Lead Generation','Campaigns and funnels designed to attract qualified inquiries.'),
- array('14','Marketing Automation','Practical workflows that reduce repetitive marketing tasks.'),
- array('15','Digital Strategy','Research, channel planning and a focused roadmap for growth.')
+ array('01','Meta Ads','Campaign strategy, audience testing and optimization across Facebook and Instagram.','meta-ads'),
+ array('02','Google Ads','Search, display and video campaigns built around relevant intent.','google-ads'),
+ array('03','TikTok Ads','Creative-led campaigns that connect brands with engaged audiences.','tiktok-ads'),
+ array('04','LinkedIn Ads','B2B targeting and campaign management for professional audiences.','linkedin-ads'),
+ array('05','YouTube Ads','Video advertising strategy, audience reach and campaign measurement.','youtube-ads'),
+ array('06','Social Media Management','Consistent publishing, community planning and platform management.','social-media-management'),
+ array('07','SEO','Technical foundations, on-page improvements and search visibility.','seo'),
+ array('08','Content Marketing','Useful content that communicates expertise and supports discovery.','content-marketing'),
+ array('09','Ad Creatives','Campaign visuals and messaging concepts designed for testing.','ad-creatives'),
+ array('10','Email Marketing','Lifecycle campaigns, newsletters and customer communication.','email-marketing'),
+ array('11','E-commerce Marketing','Acquisition and retention strategy for online stores.','ecommerce-marketing'),
+ array('12','Analytics & Tracking','Measurement plans, conversion tracking and reporting foundations.','analytics-tracking'),
+ array('13','Lead Generation','Campaigns and funnels designed to attract qualified inquiries.','lead-generation'),
+ array('14','Marketing Automation','Practical workflows that reduce repetitive marketing tasks.','marketing-automation'),
+ array('15','Digital Strategy','Research, channel planning and a focused roadmap for growth.','digital-strategy')
  );
  foreach ($services as $service): ?>
- <article class="acv-service-card acv-reveal"><span class="acv-service-icon"><?php echo esc_html($service[0]); ?></span><h3><?php echo esc_html($service[1]); ?></h3><p><?php echo esc_html($service[2]); ?></p></article>
+ <a class="acv-service-link" href="<?php echo esc_url(home_url('/services/'.$service[3].'/')); ?>"><article class="acv-service-card acv-reveal"><span class="acv-service-icon"><?php echo esc_html($service[0]); ?></span><h3><?php echo esc_html($service[1]); ?></h3><p><?php echo esc_html($service[2]); ?></p><span class="acv-service-more">Explore service ↗</span></article></a>
  <?php endforeach; ?>
  </div>
 </div></section>
@@ -56,7 +56,7 @@
   <div class="acv-form-grid">
    <label>Full name *<input name="full_name" required autocomplete="name" placeholder="Your name"></label>
    <label>Work email *<input name="email" type="email" required autocomplete="email" placeholder="you@company.com"></label>
-   <label>Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel" placeholder="+92 ..."></label>
+   <label>Phone / WhatsApp *<input name="phone" type="tel" required autocomplete="tel" placeholder="+92 ..."></label>
    <label>Country *<input name="country" required placeholder="Your country"></label>
    <label>Company name<input name="company_name" placeholder="Business name"></label>
    <label>Website<input name="website" type="url" placeholder="https://"></label>
@@ -64,7 +64,7 @@
    <label>Target country<input name="target_country" placeholder="Where do you want to reach customers?"></label>
    <label>Preferred contact method<select name="contact_preference"><option>Email</option><option>Phone</option><option>WhatsApp</option></select></label>
    <label class="acv-wide">Preferred platforms<input name="platforms[]" placeholder="Meta, Google, TikTok, LinkedIn..."></label>
-   <label class="acv-wide">Project brief *<textarea name="project_brief" required placeholder="Tell us about your business, goals and requirements."></textarea></label>
+   <label>Creative assets needed?<select name="creative_required"><option value="no">Not sure / No</option><option value="yes">Yes</option></select></label><label class="acv-wide">Project brief *<textarea name="project_brief" required placeholder="Tell us about your business, goals and requirements."></textarea></label><label class="acv-wide">Creative brief (optional)<textarea name="creative_brief" placeholder="Share any design, video or advertising creative requirements."></textarea></label>
    <div class="acv-wide"><button class="acv-button" type="submit">Send inquiry <span>↗</span></button><p class="acv-form-note">Your information is used to review and respond to this inquiry. Do not include passwords or sensitive payment details.</p></div>
   </div>
  </form>
