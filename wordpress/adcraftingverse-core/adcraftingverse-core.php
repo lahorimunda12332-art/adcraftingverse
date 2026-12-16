@@ -20,7 +20,7 @@ function acv_register_content_types() {
         'acv_inquiry' => array('Inquiries', 'Inquiry', false, array('title','editor')),
         'acv_project' => array('Client Projects', 'Project', false, array('title','editor','author')),
         'acv_quote' => array('Quotations', 'Quotation', false, array('title','editor','author')),
-        'acv_payment' => array('Payment Records', 'Payment Record', false, array('title','editor','author')),
+        'acv_payment' => array('Payment Records', 'Payment Record', false, array('title','editor','author')),\n        'acv_service' => array('Services', 'Service', true, array('title','editor','excerpt','thumbnail')),
     );
     foreach ($types as $slug => $data) {
         register_post_type($slug, array(
@@ -32,7 +32,34 @@ function acv_register_content_types() {
         ));
     }
 }
-add_action('init', 'acv_register_content_types');
+add_action('init', 'acv_register_content_types');\n
+function acv_seed_services() {
+    $services = array(
+        array('meta-ads','Meta Ads','Campaign strategy, audience testing and optimization across Facebook and Instagram.','Plan and manage Meta advertising around a clear business objective. Work can include account review, audience planning, creative testing, campaign optimization and performance reporting.'),
+        array('google-ads','Google Ads','Search, display and video campaigns built around relevant intent.','Build a Google Ads approach around customer intent, relevant keywords, conversion measurement and ongoing campaign review.'),
+        array('tiktok-ads','TikTok Ads','Creative-led campaigns that connect brands with engaged audiences.','Plan TikTok advertising with a focus on audience fit, creative concepts, testing and measurable campaign learning.'),
+        array('linkedin-ads','LinkedIn Ads','B2B targeting and campaign management for professional audiences.','Reach relevant professional audiences with campaign planning, audience segmentation and lead-focused measurement.'),
+        array('youtube-ads','YouTube Ads','Video advertising strategy, audience reach and campaign measurement.','Develop video campaign plans with audience targeting, creative direction and performance measurement.'),
+        array('social-media-management','Social Media Management','Consistent publishing, community planning and platform management.','Create a practical content calendar, publishing workflow and community management approach for selected social platforms.'),
+        array('seo','SEO','Technical foundations, on-page improvements and search visibility.','Improve discoverability through technical checks, on-page structure, content recommendations and transparent progress reviews.'),
+        array('content-marketing','Content Marketing','Useful content that communicates expertise and supports discovery.','Plan useful, audience-focused content that supports brand communication, education and organic discovery.'),
+        array('ad-creatives','Ad Creatives','Campaign visuals and messaging concepts designed for testing.','Develop ad creative concepts and messaging variations suitable for structured campaign testing.'),
+        array('email-marketing','Email Marketing','Lifecycle campaigns, newsletters and customer communication.','Plan email campaigns and customer communication flows with clear segmentation and useful reporting.'),
+        array('ecommerce-marketing','E-commerce Marketing','Acquisition and retention strategy for online stores.','Build a joined-up acquisition and retention plan for e-commerce businesses, including campaign and measurement priorities.'),
+        array('analytics-tracking','Analytics & Tracking','Measurement plans, conversion tracking and reporting foundations.','Define meaningful metrics, review tracking setup and create reporting foundations that support better decisions.'),
+        array('lead-generation','Lead Generation','Campaigns and funnels designed to attract qualified inquiries.','Plan lead-generation campaigns and conversion journeys around the needs of the target customer and sales process.'),
+        array('marketing-automation','Marketing Automation','Practical workflows that reduce repetitive marketing tasks.','Identify repetitive marketing tasks and design practical automation workflows with clear ownership and safeguards.'),
+        array('digital-strategy','Digital Strategy','Research, channel planning and a focused roadmap for growth.','Review business goals, audiences and current channels to create a prioritized digital marketing roadmap.')
+    );
+    foreach ($services as $service) {
+        if (get_page_by_path($service[0], OBJECT, 'acv_service')) continue;
+        wp_insert_post(array(
+            'post_type'=>'acv_service','post_status'=>'publish','post_name'=>$service[0],
+            'post_title'=>$service[1],'post_excerpt'=>$service[2],'post_content'=>'<p>'.esc_html($service[3]).'</p><h2>How we approach this service</h2><p>We begin with discovery, agree on scope and deliverables, and share a tailored quotation before work starts. The exact plan depends on your business, audience and available data.</p><p>We do not guarantee specific sales, leads, rankings or advertising results. Recommendations and reporting are based on the agreed scope and available evidence.</p>'
+        ));
+    }
+}
+
 
 function acv_create_portal_page() {
     $page = get_page_by_path('client-portal');
